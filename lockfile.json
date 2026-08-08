@@ -1,0 +1,14 @@
+{
+  "lockfile_version": 1,
+  "ontology_version": null,
+  "generators": {
+    "goad": { "version": null, "source": null },
+    "purplecloud": { "version": null, "source": null }
+  },
+  "terraform": {
+    "binary": null,
+    "version": null,
+    "providers": {}
+  },
+  "note": "Populated by `tessellator adapters check`. An unpinned provider is a silent determinism failure waiting to happen."
+}

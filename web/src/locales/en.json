@@ -1,0 +1,91 @@
+{
+  "app": {
+    "name": "Tessellator",
+    "tagline": "Enterprise Synthetic Environment Orchestrator"
+  },
+  "nav": {
+    "adapters": "Adapters",
+    "configure": "Configure",
+    "build": "Build",
+    "inspect": "Inspect",
+    "compare": "Compare",
+    "export": "Export"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "adapters": {
+    "title": "Adapters",
+    "coverage": "Coverage",
+    "determinism": "Determinism",
+    "version": "Version",
+    "deterministic": "Deterministic",
+    "nondeterministic": "Nondeterministic",
+    "mitigation": "Mitigation",
+    "empty": "No adapters enabled. Set TESSELLATOR_ADAPTERS and restart."
+  },
+  "configure": {
+    "title": "Configure",
+    "seed": "Seed",
+    "size": "Organization size",
+    "vertical": "Vertical",
+    "slices": "Slices",
+    "baseline": "Control baseline",
+    "entropy": "Entropy",
+    "defaultMarker": "default"
+  },
+  "entropy": {
+    "driftRate": "Drift rate",
+    "shadowItRate": "Shadow IT rate",
+    "legacyRate": "Legacy rate",
+    "orphanEntitlementRate": "Orphan entitlement rate",
+    "trustAnomalyRate": "Trust anomaly rate",
+    "documentationLag": "Documentation lag"
+  },
+  "build": {
+    "title": "Build",
+    "start": "Start build",
+    "conflictsResolved": "Conflicts resolved",
+    "stage": {
+      "plan": "Plan",
+      "allocate": "Allocate",
+      "emit": "Emit configs",
+      "materialize": "Materialize",
+      "ingest": "Ingest",
+      "reconcile": "Reconcile",
+      "overlay": "Overlay",
+      "entropy": "Entropy",
+      "serialize": "Serialize"
+    }
+  },
+  "inspect": {
+    "title": "Inspect",
+    "topology": "Topology",
+    "provenance": "Provenance",
+    "controls": "Controls",
+    "eseIr": "ESE-IR",
+    "tableView": "Table view",
+    "graphView": "Graph view",
+    "showEntropy": "Highlight injected entropy",
+    "schemaValid": "Schema valid",
+    "schemaInvalid": "Schema invalid"
+  },
+  "compare": {
+    "title": "Compare",
+    "runA": "Run A",
+    "runB": "Run B",
+    "structuralDiff": "Structural diff"
+  },
+  "export": {
+    "title": "Export",
+    "downloadBundle": "Download ESE-IR bundle",
+    "copyRunId": "Copy run identifier"
+  },
+  "status": {
+    "loading": "Loading",
+    "error": "Something went wrong",
+    "retry": "Retry"
+  }
+}

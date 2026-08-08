@@ -1,0 +1,75 @@
+# Tessellator translation template.
+# Regenerate with `make i18n-extract`. Source locale: en.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: tessellator 0.1.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: tessellator/cli/main.py
+msgid "Enterprise Synthetic Environment Orchestrator."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Inspect and check generator adapters."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Show the version and exit."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "tessellator version {version}"
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Seed for all deterministic stages."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Organization size."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Organization vertical."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Materialize a synthesized ESE-IR from G2 (this is G3)."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Materialization mode: plan or deploy."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Number of runs in the batch."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "First seed; incremented per run."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Study configuration file."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "First run identifier."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Second run identifier."
+msgstr ""
+
+#: tessellator/cli/main.py
+msgid "Export format."
+msgstr ""
+
+#: tessellator/api/main.py
+msgid "Tessellator is running."
+msgstr ""

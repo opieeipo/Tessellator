@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tessellator"
+version = "0.1.0"
+description = "Enterprise Synthetic Environment Orchestrator"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2",
+    "pydantic-settings",
+    "networkx",
+    "jinja2",
+    "typer",
+    "jsonschema",
+    "pyyaml",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "hypothesis",
+    "ruff",
+    "mypy",
+    "babel",
+    "httpx",
+]
+
+[project.scripts]
+tessellator = "tessellator.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tessellator"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+# Declaring options as argument defaults is Typer's intended idiom.
+"tessellator/cli/*.py" = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

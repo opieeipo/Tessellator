@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system shared with G2 so moving between them does not feel like
+   switching tools. */
+:root {
+  --bg: 0 0% 100%;
+  --surface: 0 0% 98%;
+  --border: 0 0% 90%;
+  --text: 0 0% 12%;
+  --text-muted: 0 0% 45%;
+  --accent: 210 90% 45%;
+  --warn: 35 85% 45%;
+  --danger: 0 70% 45%;
+  --ok: 150 60% 38%;
+}
+
+[data-theme='dark'] {
+  --bg: 0 0% 8%;
+  --surface: 0 0% 12%;
+  --border: 0 0% 20%;
+  --text: 0 0% 92%;
+  --text-muted: 0 0% 58%;
+  --accent: 210 90% 62%;
+  --warn: 35 85% 60%;
+  --danger: 0 70% 62%;
+  --ok: 150 55% 52%;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans text-base antialiased;
+  }
+
+  /* Identifiers are always mono, without exception. */
+  code,
+  kbd,
+  samp,
+  .id {
+    @apply font-mono;
+  }
+}
+
+/* 150ms on color and opacity only. No layout animation. */
+@layer utilities {
+  .transition-ui {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 150ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

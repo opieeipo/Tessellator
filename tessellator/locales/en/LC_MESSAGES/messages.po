@@ -1,0 +1,75 @@
+# Tessellator English (source) catalog.
+# Merge new strings from messages.pot; never leave a msgstr empty here.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tessellator 0.1.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: tessellator/cli/main.py
+msgid "Enterprise Synthetic Environment Orchestrator."
+msgstr "Enterprise Synthetic Environment Orchestrator."
+
+#: tessellator/cli/main.py
+msgid "Inspect and check generator adapters."
+msgstr "Inspect and check generator adapters."
+
+#: tessellator/cli/main.py
+msgid "Show the version and exit."
+msgstr "Show the version and exit."
+
+#: tessellator/cli/main.py
+msgid "tessellator version {version}"
+msgstr "tessellator version {version}"
+
+#: tessellator/cli/main.py
+msgid "Seed for all deterministic stages."
+msgstr "Seed for all deterministic stages."
+
+#: tessellator/cli/main.py
+msgid "Organization size."
+msgstr "Organization size."
+
+#: tessellator/cli/main.py
+msgid "Organization vertical."
+msgstr "Organization vertical."
+
+#: tessellator/cli/main.py
+msgid "Materialize a synthesized ESE-IR from G2 (this is G3)."
+msgstr "Materialize a synthesized ESE-IR from G2 (this is G3)."
+
+#: tessellator/cli/main.py
+msgid "Materialization mode: plan or deploy."
+msgstr "Materialization mode: plan or deploy."
+
+#: tessellator/cli/main.py
+msgid "Number of runs in the batch."
+msgstr "Number of runs in the batch."
+
+#: tessellator/cli/main.py
+msgid "First seed; incremented per run."
+msgstr "First seed; incremented per run."
+
+#: tessellator/cli/main.py
+msgid "Study configuration file."
+msgstr "Study configuration file."
+
+#: tessellator/cli/main.py
+msgid "First run identifier."
+msgstr "First run identifier."
+
+#: tessellator/cli/main.py
+msgid "Second run identifier."
+msgstr "Second run identifier."
+
+#: tessellator/cli/main.py
+msgid "Export format."
+msgstr "Export format."
+
+#: tessellator/api/main.py
+msgid "Tessellator is running."
+msgstr "Tessellator is running."

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/opieeipo/Tessellator/schemas/ese-ir/v1/ese-ir.schema.json",
+  "title": "ESE-IR v1",
+  "description": "Canonical representation of an Enterprise Synthetic Environment. Generator-agnostic; the only format G2 consumes or produces.",
+  "type": "object",
+  "required": [
+    "meta",
+    "organization",
+    "capabilities",
+    "applications",
+    "infrastructure",
+    "topology",
+    "identity",
+    "controls",
+    "provenance",
+    "entropy",
+    "attribution"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "version, seed, config hash, ontology version, generator versions",
+      "required": ["ir_version", "seed", "config_hash"],
+      "properties": {
+        "ir_version": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
+        "seed": { "type": "integer" },
+        "config_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "ontology_version": { "type": ["string", "null"] },
+        "generator_versions": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "description": "units, roles, reporting structure (W3C ORG vocabulary)"
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "business processes, unit assignment"
+    },
+    "applications": {
+      "type": "object",
+      "description": "services, data classification, dependencies"
+    },
+    "infrastructure": {
+      "type": "object",
+      "description": "compute, storage, network, cloud resources"
+    },
+    "topology": {
+      "type": "object",
+      "description": "Node-link structure, first-class rather than implied by resource nesting.",
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": { "type": "array", "items": { "type": "object" } },
+        "edges": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "description": "users, groups, entitlements (SCIM core schema, RFC 7643)"
+    },
+    "controls": {
+      "type": "object",
+      "description": "control implementation statements (OSCAL)"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Ground truth: asset to application to capability to unit chains. Excluded from anything crossing an organizational boundary."
+    },
+    "entropy": {
+      "type": "object",
+      "description": "Ground truth: injected irregularities, typed and located. Excluded from anything crossing an organizational boundary.",
+      "required": ["injections"],
+      "properties": {
+        "injections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "location"],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "drift",
+                  "shadow_it",
+                  "legacy",
+                  "orphan_entitlement",
+                  "trust_anomaly",
+                  "documentation_lag"
+                ]
+              },
+              "location": { "type": "string" },
+              "detail": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "description": "Which generator produced which fragment, plus retained generator-native identifiers. Native identifiers are never used as keys."
+    }
+  }
+}
