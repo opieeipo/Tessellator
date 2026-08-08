@@ -482,6 +482,8 @@ Any published work using Tessellator should cite the underlying generators along
 
 ## License and citation
 
-[TBD]
+Apache License 2.0. See [`LICENSE`](LICENSE).
+
+This covers Tessellator's own code only. The generators it drives are separately licensed by their authors and are not redistributed here; their terms are reproduced in `THIRD_PARTY/` and govern any environment those generators materialize.
 
 Record seed, configuration hash, ontology version, adapter versions, generator versions, entropy configuration, and Tessellator commit for every reported result. The generator versions matter as much as Tessellator's own, because they determine what was actually built.
