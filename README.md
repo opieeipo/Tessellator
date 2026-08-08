@@ -6,7 +6,7 @@ The open source security community has built good deterministic environment gene
 
 Tessellator is the layer above them. It takes a single specification, drives the underlying generators to materialize their respective slices, reconciles the results into one addressed and federated environment, and emits everything as a versioned intermediate representation.
 
-That representation, **ESE-IR**, is the contract with Larawan. Tessellator is the only component that knows what a generator config file looks like. Larawan never sees one.
+That representation, **ESE-IR**, is the contract with [Larawan](https://github.com/opieeipo/Larawan). Tessellator is the only component that knows what a generator config file looks like. Larawan never sees one.
 
 If you are looking for the research contribution, it is in Larawan. Tessellator is plumbing plus one idea: an ontology overlay that gives every asset a traceable business justification.
 
@@ -49,7 +49,9 @@ If you are looking for the research contribution, it is in Larawan. Tessellator 
 
 **Tessellator.** This component, the orchestrator, formerly designated G1.
 
-**Larawan.** The synthesis component, formerly designated G2. It consumes a reference ESE-IR and produces a synthetic one, and it is where the research contribution lives. Tessellator and Larawan meet only at ESE-IR.
+**Larawan.** The synthesis component, formerly designated G2, at [github.com/opieeipo/Larawan](https://github.com/opieeipo/Larawan). It consumes a reference ESE-IR and produces a synthetic one, and it is where the research contribution lives. Tessellator and Larawan meet only at ESE-IR.
+
+**Larawan-A / Larawan-B.** Larawan's two outputs: the mapping key that never leaves the organizational boundary, and the shareable synthetic ESE-IR that Tessellator materializes. Defined in [Larawan's README](https://github.com/opieeipo/Larawan#the-two-outputs).
 
 **G3.** The third stage of the study pipeline, materializing a synthesized ESE-IR. Not a separate codebase — it is Tessellator with a different input, and so it has no name of its own.
 
