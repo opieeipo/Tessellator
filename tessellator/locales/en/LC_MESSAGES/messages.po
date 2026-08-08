@@ -39,8 +39,8 @@ msgid "Organization vertical."
 msgstr "Organization vertical."
 
 #: tessellator/cli/main.py
-msgid "Materialize a synthesized ESE-IR from G2 (this is G3)."
-msgstr "Materialize a synthesized ESE-IR from G2 (this is G3)."
+msgid "Materialize a synthesized ESE-IR from Larawan (this is G3)."
+msgstr "Materialize a synthesized ESE-IR from Larawan (this is G3)."
 
 #: tessellator/cli/main.py
 msgid "Materialization mode: plan or deploy."

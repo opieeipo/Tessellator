@@ -6,9 +6,9 @@ The open source security community has built good deterministic environment gene
 
 Tessellator is the layer above them. It takes a single specification, drives the underlying generators to materialize their respective slices, reconciles the results into one addressed and federated environment, and emits everything as a versioned intermediate representation.
 
-That representation, **ESE-IR**, is the contract with G2. Tessellator is the only component that knows what a generator config file looks like. G2 never sees one.
+That representation, **ESE-IR**, is the contract with Larawan. Tessellator is the only component that knows what a generator config file looks like. Larawan never sees one.
 
-If you are looking for the research contribution, it is in G2. Tessellator is plumbing plus one idea: an ontology overlay that gives every asset a traceable business justification.
+If you are looking for the research contribution, it is in Larawan. Tessellator is plumbing plus one idea: an ontology overlay that gives every asset a traceable business justification.
 
 ---
 
@@ -41,13 +41,17 @@ If you are looking for the research contribution, it is in G2. Tessellator is pl
 
 **Enterprise Synthetic Environment (ESE).** A complete, internally consistent, organization-scale technology ecosystem spanning business function, application, infrastructure, identity, and control layers. Distinguished from a cyber range or lab, which is typically a handful of hosts on one subnet built to exercise a specific technique.
 
-**ESE-IR.** The canonical JSON representation of an ESE. Versioned, schema-validated, generator-agnostic. The only format G2 consumes or produces.
+**ESE-IR.** The canonical JSON representation of an ESE. Versioned, schema-validated, generator-agnostic. The only format Larawan consumes or produces.
 
 **Generator.** An existing open source tool that materializes some slice of an environment. GOAD, PurpleCloud, and similar.
 
 **Adapter.** Tessellator code translating between ESE-IR and one generator, in both directions.
 
-**Tessellator.** This component, formerly designated G1 in the study pipeline. The other stages keep their designations: G2 synthesizes an ESE-IR from a reference one, and G3 materializes a synthesized ESE-IR. G3 is not a separate codebase — it is Tessellator with a different input.
+**Tessellator.** This component, the orchestrator, formerly designated G1.
+
+**Larawan.** The synthesis component, formerly designated G2. It consumes a reference ESE-IR and produces a synthetic one, and it is where the research contribution lives. Tessellator and Larawan meet only at ESE-IR.
+
+**G3.** The third stage of the study pipeline, materializing a synthesized ESE-IR. Not a separate codebase — it is Tessellator with a different input, and so it has no name of its own.
 
 ---
 
@@ -86,7 +90,7 @@ If you are looking for the research contribution, it is in G2. Tessellator is pl
 
 Stage 4 runs generators in plan-only mode unless deployment is explicitly requested. A Terraform plan carries the full resource graph without provisioning anything, which means an ESE can be produced and analyzed at zero cloud cost.
 
-**G3 is Tessellator.** Materializing a synthesized ESE-IR from G2 is stages 3 through 9 with a different input. Same adapters, same reconciliation, same emitters. This is the property that lets the study attribute any reference-versus-synthetic difference to the specification rather than to generator implementation, and it is the main reason the adapters are bidirectional.
+**G3 is Tessellator.** Materializing a synthesized ESE-IR from Larawan is stages 3 through 9 with a different input. Same adapters, same reconciliation, same emitters. This is the property that lets the study attribute any reference-versus-synthetic difference to the specification rather than to generator implementation, and it is the main reason the adapters are bidirectional.
 
 ---
 
@@ -96,7 +100,7 @@ Stage 4 runs generators in plan-only mode unless deployment is explicitly reques
 
 **Adapters are bidirectional and symmetric.** Every adapter implements both `emit` and `ingest`, and a round trip through both must be lossless for the fields ESE-IR declares. Verified in CI.
 
-**G2 never sees a generator format.** All generator-specific knowledge lives behind an adapter. Adding a generator is an adapter, not a change anywhere else.
+**Larawan never sees a generator format.** All generator-specific knowledge lives behind an adapter. Adding a generator is an adapter, not a change anywhere else.
 
 **Every asset carries provenance.** No asset appears in an ESE without either a chain to a business capability or an explicit marker that it is injected entropy. This is what allows outcomes to be reported in business terms.
 
@@ -125,9 +129,9 @@ Design notes.
 
 **Superset, not intersection.** ESE-IR represents more than any single generator emits. Adapters populate what they can and declare gaps rather than silently omitting. Coverage per adapter is reported in the manifest.
 
-**Stable identifiers.** Every element carries an ESE-IR identifier derived deterministically from seed, path, and index. Generator-native identifiers are retained in `attribution` but never used as keys. This is what makes G2A mapping meaningful and what survives round-tripping.
+**Stable identifiers.** Every element carries an ESE-IR identifier derived deterministically from seed, path, and index. Generator-native identifiers are retained in `attribution` but never used as keys. This is what makes Larawan-A mapping meaningful and what survives round-tripping.
 
-**Graph as first-class.** Topology is a node-link structure, not implied by resource nesting. G2's graph model consumes it directly.
+**Graph as first-class.** Topology is a node-link structure, not implied by resource nesting. Larawan's graph model consumes it directly.
 
 **`entropy` and `provenance` are ground truth.** They exist so the study can ask not just whether structure survived synthesis, but whether the specific rare structures that findings depend on survived. Both are excluded from anything crossing an organizational boundary.
 
@@ -196,7 +200,7 @@ The payoff appears in analysis: a finding lands on the general ledger and the pa
 
 ## Entropy and realism
 
-A clean ontology-driven environment is too regular to be interesting, and worse, it makes G2's job trivial. A model that learns six generation rules will appear to reconstruct perfectly while having learned nothing about structure. This is the single largest validity threat to the study.
+A clean ontology-driven environment is too regular to be interesting, and worse, it makes Larawan's job trivial. A model that learns six generation rules will appear to reconstruct perfectly while having learned nothing about structure. This is the single largest validity threat to the study.
 
 Tessellator injects controlled irregularity after reconciliation and reports the amount as a study parameter.
 
@@ -272,7 +276,7 @@ tessellator/              the Python package
   i18n.py                 gettext bindings for all user-facing strings
   locales/                message catalogs, English source
 web/                      Vite + React + TypeScript + Tailwind
-schemas/ese-ir/v1/        the published JSON Schema, contract with G2
+schemas/ese-ir/v1/        the published JSON Schema, contract with Larawan
 ontologies/
 THIRD_PARTY/              upstream generator licenses
 tests/
@@ -306,15 +310,15 @@ Local at `http://localhost:5173`, API at `http://localhost:8000`.
 - *Controls:* OSCAL coverage with implementation status.
 - *ESE-IR:* raw browser with syntax highlighting and schema validation status.
 
-**Compare.** Two runs side by side with structural diff. Also the view used to compare a reference ESE against a G2-derived one.
+**Compare.** Two runs side by side with structural diff. Also the view used to compare a reference ESE against a Larawan-derived one.
 
-**Export.** ESE-IR bundle download, or copy the run identifier for G2.
+**Export.** ESE-IR bundle download, or copy the run identifier for Larawan.
 
 ---
 
 ## Design system
 
-Shared with G2 so moving between them does not feel like switching tools.
+Shared with Larawan so moving between them does not feel like switching tools.
 
 **Theme.** Light and dark via CSS custom properties. Initial value from `prefers-color-scheme`, user override in `localStorage`, applied pre-paint by inline script to prevent flash.
 
@@ -367,7 +371,7 @@ Shared with G2 so moving between them does not feel like switching tools.
 | Narrative summary | Human-readable description of an ESE | No, read-only |
 | Conflict explanation | Explains a reconciliation conflict | No |
 
-Provider configuration is shared with G2 and documented there. `AI_ENABLED=false` removes the dependency. CI runs with AI disabled, and determinism verification would fail if model output reached the ESE-IR path.
+Provider configuration is shared with Larawan and documented there. `AI_ENABLED=false` removes the dependency. CI runs with AI disabled, and determinism verification would fail if model output reached the ESE-IR path.
 
 ---
 
@@ -425,8 +429,8 @@ tessellator build --seed 4471 --size medium --vertical healthcare
 # build a study batch
 tessellator batch --count 10 --seed-base 1000 --config study.yaml
 
-# materialize a synthesized ESE-IR from G2 (this is G3)
-tessellator build --from-ir ./g2-out/sample-07/ese-ir.json
+# materialize a synthesized ESE-IR from Larawan (this is G3)
+tessellator build --from-ir ./larawan-out/sample-07/ese-ir.json
 
 # verification
 tessellator verify --run-id <id>            # regenerate, diff ESE-IR
@@ -459,7 +463,7 @@ tessellator export --run-id <id> --format ese-ir
 
 **Out of scope.** Writing new environment generators. Operating system configuration, installed packages, and application settings, which is a stated study delimitation. Realism claims beyond what the ontology and entropy parameters produce. Any form of discovery against a real environment, which Tessellator does not do at all.
 
-**Not Tessellator's problem.** Anonymization, synthesis, and disclosure. Every Tessellator output is fully known by construction. Protection is G2's concern.
+**Not Tessellator's problem.** Anonymization, synthesis, and disclosure. Every Tessellator output is fully known by construction. Protection is Larawan's concern.
 
 ---
 

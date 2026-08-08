@@ -32,7 +32,7 @@ class Settings(BaseSettings):
 def ai_enabled() -> bool:
     """AI assistance sits at the edges only, and never on the ESE-IR path.
 
-    Unprefixed because the setting is shared with G2.
+    Unprefixed because the setting is shared with Larawan.
     """
     return os.environ.get("AI_ENABLED", "false").lower() in {"1", "true", "yes"}
 

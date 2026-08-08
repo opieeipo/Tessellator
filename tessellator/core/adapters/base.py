@@ -1,7 +1,7 @@
 """The GeneratorAdapter protocol.
 
 All generator-specific knowledge lives behind an adapter. Adding a generator is
-an adapter, not a change anywhere else — G2 never sees a generator format.
+an adapter, not a change anywhere else — Larawan never sees a generator format.
 
 Every adapter implements both `emit` and `ingest`, and a round trip through both
 must be lossless for the fields ESE-IR declares. Verified in CI.

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/opieeipo/Tessellator/schemas/ese-ir/v1/ese-ir.schema.json",
   "title": "ESE-IR v1",
-  "description": "Canonical representation of an Enterprise Synthetic Environment. Generator-agnostic; the only format G2 consumes or produces.",
+  "description": "Canonical representation of an Enterprise Synthetic Environment. Generator-agnostic; the only format Larawan consumes or produces.",
   "type": "object",
   "required": [
     "meta",

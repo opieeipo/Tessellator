@@ -57,7 +57,7 @@ def build(
     size: str = typer.Option("medium", help=_("Organization size.")),
     vertical: str = typer.Option("healthcare", help=_("Organization vertical.")),
     from_ir: Path | None = typer.Option(
-        None, "--from-ir", help=_("Materialize a synthesized ESE-IR from G2 (this is G3).")
+        None, "--from-ir", help=_("Materialize a synthesized ESE-IR from Larawan (this is G3).")
     ),
     mode: str = typer.Option(
         settings.materialize_mode, help=_("Materialization mode: plan or deploy.")

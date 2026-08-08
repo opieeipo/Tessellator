@@ -1,7 +1,7 @@
 """ESE-IR models.
 
 JSON is canonical. These models mirror `schemas/ese-ir/v1/ese-ir.schema.json`;
-the schema is the contract with G2 and the models must not drift from it
+the schema is the contract with Larawan and the models must not drift from it
 (enforced by tests/test_schema.py).
 
 A superset, not an intersection: ESE-IR represents more than any single

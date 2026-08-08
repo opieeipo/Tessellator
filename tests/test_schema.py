@@ -16,7 +16,7 @@ def test_empty_ese_validates(seed: int) -> None:
 
 
 def test_models_cover_every_schema_section() -> None:
-    """The schema is the contract with G2; the models must not drift from it."""
+    """The schema is the contract with Larawan; the models must not drift from it."""
     required = set(load_schema()["required"])
     assert required <= set(ESEIR.model_fields)
 

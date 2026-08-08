@@ -39,7 +39,7 @@ msgid "Organization vertical."
 msgstr ""
 
 #: tessellator/cli/main.py
-msgid "Materialize a synthesized ESE-IR from G2 (this is G3)."
+msgid "Materialize a synthesized ESE-IR from Larawan (this is G3)."
 msgstr ""
 
 #: tessellator/cli/main.py

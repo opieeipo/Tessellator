@@ -1,7 +1,7 @@
 """Stage 8 — entropy: inject controlled irregularity.
 
 A clean ontology-driven environment is too regular to be interesting, and worse,
-it makes G2's job trivial. A model that learns six generation rules would appear
+it makes Larawan's job trivial. A model that learns six generation rules would appear
 to reconstruct perfectly while having learned nothing about structure. This is
 the single largest validity threat to the study.
 
